@@ -1,0 +1,37 @@
+import 'package:com_delivery/controller/home_screan_controller.dart';
+import 'package:com_delivery/view/widget/home_screan_bottom_appbar.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+
+class CustomBottomAppbarHome extends StatelessWidget {
+  const CustomBottomAppbarHome({super.key});
+  @override
+  Widget build(BuildContext context) {
+    return GetBuilder<HomeScreenControllerImp>(
+      builder:(controller) =>BottomAppBar(
+        shape: CircularNotchedRectangle(),
+        notchMargin: 10,
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ...List.generate(controller.listPage.length , (index) {
+              // int i=index > 2 ? index - 1 : index;
+              return  Expanded(
+                child: HomeScreanBottomAppbar(
+                  titlAppBottom:
+                      controller.bottomappbar[index]["title"],
+                  iconData: controller.bottomappbar[index]["icon"],
+                  onPressedBottomApp: () {
+                    controller.changePage(index);
+                  },
+                  active2: controller.currentpage == index ? true : false,
+                ),
+              );
+            }),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
